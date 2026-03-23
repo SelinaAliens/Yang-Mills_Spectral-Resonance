@@ -1,0 +1,12 @@
+HIGGS SCALE CONNECTION RESULTS
+Date: 2026-03-18T11:19:37
+
+v_higgs = 246.22 GeV
+r(E6) = 6
+mu_arch = v/r = 41.0367 GeV
+Delta_3D = 1/24 = 0.041666666666666664
+m_glueball(pred) = 1.7099 GeV
+m_glueball(QCD) = 1.71 +/- 0.05 GeV
+Match: 0.01%
+Formula: m_glueball = v / h(E6)^2 = v / 144
+m_W/v = 0.326444, compare 1/3 = 0.333333

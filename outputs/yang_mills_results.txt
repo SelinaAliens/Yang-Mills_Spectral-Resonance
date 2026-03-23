@@ -1,0 +1,34 @@
+YANG-MILLS MASS GAP -- FIVE QUESTIONS RESULTS
+Date: 2026-03-18 11:25:47
+Total time: 12.8s
+
+Q1 Per non-Fano triple: 4.0
+Q1 Non-Fano count: 168
+Q1 Total associator energy: 672.0
+Q2 Ground state ratio: 0.2284083797
+Q2 Random mean: 0.749489 +/- 1.134117
+Q2 Attractor: False
+Q3 Delta_inf (raw): 0.0167980323
+Q3 Delta_inf (norm): -0.0028806455
+Q4 Delta_perp(inf): -0.0022859420
+Q5 G_min: 0.010204
+Q5 eps_star: 0.333333
+Q5 threshold: 1.333333
+Q3 raw gap L=6: 0.3257549800
+Q3 raw gap L=9: 0.2399442817
+Q3 raw gap L=12: 0.2532167890
+Q3 raw gap L=15: 0.1249036281
+Q3 raw gap L=18: 0.1637089976
+Q3 raw gap L=21: 0.0931751466
+Q3 raw gap L=24: 0.1008319970
+Q3 raw gap L=27: 0.0640412575
+Q3 raw gap L=30: 0.0699777037
+Q4 perp gap L=6: 0.0069998308
+Q4 perp gap L=9: 0.0004331784
+Q4 perp gap L=12: 0.0002813089
+Q4 perp gap L=15: 0.0001556682
+Q4 perp gap L=18: 0.0000159807
+Q4 perp gap L=21: 0.0001696043
+Q4 perp gap L=24: 0.0000541359
+Q4 perp gap L=27: 0.0000118276
+Q4 perp gap L=30: 0.0000648548

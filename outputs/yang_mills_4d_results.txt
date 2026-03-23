@@ -1,0 +1,19 @@
+YANG-MILLS 4D TRANSFER MATRIX RESULTS
+Date: 2026-03-18 11:38:10
+
+3D Cube Delta_inf = 0.0507643762
+3D Cube slope = -0.9633
+3D L=3: Delta = 0.1066801592
+3D L=4: Delta = 0.0472191032
+3D L=5: Delta = 0.0496080589
+3D L=6: Delta = 0.2615134812
+3D L=7: Delta = 0.0487288078
+3D L=8: Delta = 0.1520884263
+3D L=9: Delta = 0.0211465448
+3D L=10: Delta = 0.0371541552
+3D L=12: Delta = 0.0161957901
+Stage2 raw L=3: Delta = 0.0777789781
+Stage2 raw L=4: Delta = 0.0644232623
+Stage2 raw L=5: Delta = 0.0190511674
+Stage2 raw L=6: Delta = 0.0939918484
+Stage2 raw L=7: Delta = 0.2734131152
