@@ -20,7 +20,7 @@ This repository contains the dynamical verification: direct computation of the s
 gap/bandwidth = C / L^2,  where C -> 2*pi^2/3 = 6.580 (exact, hexagonal geometry)
 ```
 
-**Resonance**: gap/bandwidth = 1/24 at L_resonance = 4*pi = 12.566, which is within 4.7% of h(E6) = 12.
+**Resonance**: gap/bandwidth = 1/24 at L_resonance = 2*pi/arccos(7/8) = 12.4331..., which is within 3.6% of h(E6) = 12. The resonance condition yields the exact rational cosine cos(2*pi/L_res) = 7/8.
 
 **At L = h = 12 exactly**: gap = 2 - sqrt(3) (algebraic), gap/bw = (2-sqrt(3))/6 = 0.04466, which is 7.2% above 1/24.
 
