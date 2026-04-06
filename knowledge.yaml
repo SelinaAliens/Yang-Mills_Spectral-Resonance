@@ -1,0 +1,653 @@
+kcp_version: "0.6"
+project: "Yang-Mills_Spectral-Resonance"
+description: >
+  Paper 16: Dynamical verification of the Yang-Mills mass gap Δ=1/24 from the
+  T75 confined sector on Eisenstein tori. Δ=1/24 derives algebraically from the
+  binary tetrahedral group 2T (order 24) and E6 Coxeter number h=12.
+  This repo provides: gap convergence simulations, analytical spectral formula,
+  lattice gauge theory connections (Wilson loops, Svetitsky-Yaffe, glueball spectrum),
+  and spectral group-theory connections (PSL(2,7), Weinberg angle, Higgs scale).
+  NOT YET ON ZENODO as of 2026-04-06.
+version: "1.0"
+created: "2026-04-06"
+maintainer: "Selina Stenberg"
+
+# ─── UNITS ────────────────────────────────────────────────────────────────────
+units:
+
+  # ORIENTATION
+  - id: readme
+    path: README.md
+    intent: >
+      Entry point for Paper 16: defines Δ=1/24, key results (gap/bandwidth convergence,
+      resonance at L=12.4331, exact formula at L=12), repo structure, and related work.
+    scope: "paper summary and navigation"
+    audience: ["newcomer", "physicist", "mathematician"]
+    validated: true
+    hints:
+      load_strategy: eager
+      token_estimate: 400
+      priority: high
+
+  # GAP CONVERGENCE — CORE RESULT
+  - id: gap-convergence
+    path: simulations/gap_convergence/yang_mills_gap_convergence.py
+    intent: >
+      Core simulation: T75 spectral gap vs Eisenstein torus size L.
+      Verifies gap/bandwidth = C/L² with C → 2π²/3 = 6.580 (hexagonal geometry).
+      The resonance condition gap/bw = 1/24 is met at L_res = 12.4331.
+    scope: "gap convergence — primary simulation"
+    audience: ["physicist", "mathematician"]
+    validated: true
+    depends_on: [readme]
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: high
+    triggers:
+      - "Yang-Mills mass gap"
+      - "gap convergence"
+      - "T75"
+      - "Eisenstein torus"
+      - "Delta 1/24"
+      - "mass gap"
+
+  - id: gap-extension
+    path: simulations/gap_convergence/yang_mills_gap_extension.py
+    intent: "Extension of gap convergence to L=18, 21, 24 — confirms asymptotic behaviour"
+    scope: "gap convergence — extended range"
+    audience: ["physicist"]
+    validated: true
+    depends_on: [gap-convergence]
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+    triggers:
+      - "asymptotic"
+      - "large L"
+      - "gap extension"
+
+  - id: gap-convergence-output
+    path: outputs/yang_mills_gap_output.txt
+    intent: "Reference output from gap convergence simulation (L=4..15)"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    depends_on: [gap-convergence]
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  - id: gap-extension-output
+    path: outputs/yang_mills_gap_extension_output.txt
+    intent: "Reference output from extended gap simulation (L=18, 21, 24)"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  # ANALYTICAL SPECTRAL FORMULA
+  - id: analytical-gap
+    path: simulations/analytical/yang_mills_analytical_gap.py
+    intent: >
+      Exact spectral gap formula: gap = 3 − max_{k≠0} √(3 + λ'(k))
+      where λ'(k₁,k₂) = 2cos(2π(k₁-k₂)/L) + 2cos(2π(2k₁+k₂)/L) + 2cos(2π(k₁+2k₂)/L).
+      Computes gap algebraically for all L; at L=12: gap = 2−√3 (algebraic).
+    scope: "analytical spectral formula"
+    audience: ["mathematician", "physicist"]
+    validated: true
+    depends_on: [gap-convergence]
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: high
+    triggers:
+      - "analytical"
+      - "exact formula"
+      - "spectral gap formula"
+      - "algebraic"
+
+  - id: analytical-v2
+    path: simulations/analytical/yang_mills_analytical_v2.py
+    intent: "Verifies C = 2π²/3 — the hexagonal geometry constant in gap/bandwidth scaling"
+    scope: "analytical formula — constant verification"
+    audience: ["mathematician"]
+    validated: true
+    depends_on: [analytical-gap]
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+
+  - id: analytical-output
+    path: outputs/yang_mills_analytical_output.txt
+    intent: "Reference output from analytical gap computation"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  - id: analytical-v2-output
+    path: outputs/yang_mills_analytical_v2_output.txt
+    intent: "Reference output from C=2π²/3 verification"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  # LATTICE GAUGE THEORY
+  - id: mass-gap-lattice
+    path: simulations/lattice_gauge/yang_mills_mass_gap.py
+    intent: "Mass gap computation from confined T75 sector using transfer matrix formalism"
+    scope: "lattice gauge — mass gap"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: high
+    triggers:
+      - "transfer matrix"
+      - "confined sector"
+      - "T75 mass gap"
+      - "lattice gauge"
+
+  - id: transfer-matrix-4d
+    path: simulations/lattice_gauge/yang_mills_4d_transfer_matrix.py
+    intent: "4D transfer matrix construction — bridges 2D Eisenstein result to 4D Yang-Mills"
+    scope: "lattice gauge — 4D transfer matrix"
+    audience: ["physicist", "mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: high
+    triggers:
+      - "4D Yang-Mills"
+      - "transfer matrix"
+      - "4D extension"
+      - "Clay Millennium"
+
+  - id: wilson-su3-eisenstein
+    path: simulations/lattice_gauge/wilson_su3_eisenstein.py
+    intent: "Wilson loop computation on Eisenstein lattice with SU(3) gauge group"
+    scope: "lattice gauge — Wilson loops"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+    triggers:
+      - "Wilson loop"
+      - "SU(3)"
+      - "confinement"
+      - "area law"
+
+  - id: svetitsky-yaffe
+    path: simulations/lattice_gauge/svetitsky_yaffe_proof.py
+    intent: "Svetitsky-Yaffe universality check — verifies 2D Ising universality class at deconfinement transition"
+    scope: "lattice gauge — universality"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+    triggers:
+      - "Svetitsky-Yaffe"
+      - "universality"
+      - "deconfinement transition"
+      - "Ising"
+
+  - id: glueball-spectrum
+    path: simulations/lattice_gauge/yang_mills_glueball_spectrum.py
+    intent: "Glueball mass ratios from Eisenstein torus — comparison to lattice QCD results"
+    scope: "lattice gauge — glueball spectrum"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+    triggers:
+      - "glueball"
+      - "mass ratio"
+      - "lattice QCD"
+
+  - id: running-coupling
+    path: simulations/lattice_gauge/yang_mills_running_coupling.py
+    intent: "Running coupling constant from Eisenstein lattice — asymptotic freedom check"
+    scope: "lattice gauge — running coupling"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+    triggers:
+      - "running coupling"
+      - "asymptotic freedom"
+      - "beta function"
+
+  - id: saddle-point
+    path: simulations/lattice_gauge/yang_mills_saddle_point.py
+    intent: "Saddle point analysis of Yang-Mills path integral on Eisenstein torus"
+    scope: "lattice gauge — saddle point"
+    audience: ["mathematician", "physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: low
+
+  - id: lattice-gauge-output
+    path: outputs/yang_mills_results.txt
+    intent: "Reference output from lattice gauge simulations"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  - id: transfer-matrix-4d-output
+    path: outputs/yang_mills_4d_results.txt
+    intent: "Reference output from 4D transfer matrix simulation"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  - id: svetitsky-yaffe-output
+    path: outputs/svetitsky_yaffe_proof.txt
+    intent: "Reference output from Svetitsky-Yaffe universality proof"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  # SPECTRAL GROUP THEORY
+  - id: psl27-connection
+    path: simulations/spectral/yang_mills_psl27_connection.py
+    intent: "Derives PSL(2,7) connection to Yang-Mills gap — 168-element phase space encodes Δ=1/24"
+    scope: "spectral — PSL(2,7) connection"
+    audience: ["mathematician", "physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: high
+    triggers:
+      - "PSL(2,7)"
+      - "group theory"
+      - "168 elements"
+      - "phase space"
+
+  - id: merkabit-168-transfer
+    path: simulations/spectral/merkabit_168_transfer_matrix.py
+    intent: "Full PSL(2,7) (168-element) transfer matrix — complete spectral decomposition"
+    scope: "spectral — 168-element matrix"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+
+  - id: klein-quartic-operator
+    path: simulations/spectral/klein_quartic_operator.py
+    intent: "Klein quartic operator — connects {3,7} tiling to merkabit architecture and gap"
+    scope: "spectral — Klein quartic"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+    triggers:
+      - "Klein quartic"
+      - "3,7 tiling"
+      - "genus 3"
+
+  - id: weinberg-angle
+    path: simulations/spectral/yang_mills_weinberg_angle.py
+    intent: "Weinberg angle sin²θW prediction from PSL(2,7)/T75 sector geometry"
+    scope: "spectral — Weinberg angle"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+    triggers:
+      - "Weinberg angle"
+      - "electroweak"
+      - "sin squared theta"
+
+  - id: higgs-scale
+    path: simulations/spectral/yang_mills_higgs_scale.py
+    intent: "Higgs scale prediction from T75 spectral gap and PSL(2,7) structure"
+    scope: "spectral — Higgs scale"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+    triggers:
+      - "Higgs"
+      - "electroweak scale"
+
+  - id: higgs-scale-output
+    path: outputs/higgs_scale_results.txt
+    intent: "Reference output from Higgs scale prediction"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  - id: architectural-derivation
+    path: simulations/spectral/architectural_derivation_7_8.py
+    intent: "Derives Δ=1/24 = 1/|2T| = 1/(2h(E6)) from first principles of merkabit architecture"
+    scope: "spectral — algebraic derivation"
+    audience: ["mathematician", "physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: high
+    triggers:
+      - "derivation"
+      - "binary tetrahedral"
+      - "2T"
+      - "E6 Coxeter"
+      - "h=12"
+
+  - id: proof-attempt
+    path: simulations/spectral/yang_mills_proof_attempt.py
+    intent: "Proof structure for Yang-Mills mass gap — outlines logical steps toward a formal proof"
+    scope: "spectral — proof structure"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+    triggers:
+      - "proof"
+      - "Clay Millennium"
+      - "formal argument"
+
+  - id: five-questions
+    path: simulations/spectral/yang_mills_five_questions.py
+    intent: "Five diagnostic questions about the gap — addresses likely referee objections"
+    scope: "spectral — diagnostic questions"
+    audience: ["physicist", "mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+    triggers:
+      - "objections"
+      - "referee"
+      - "criticism"
+      - "diagnostics"
+
+  - id: commensurability
+    path: simulations/spectral/yang_mills_commensurability.py
+    intent: "Commensurability analysis — verifies L_res = 2π/arccos(7/8) is incommensurable with integer torus sizes"
+    scope: "spectral — commensurability"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: low
+
+  - id: deconfined-31-test
+    path: simulations/spectral/deconfined_31_test.py
+    intent: "Verifies B31 sector (binary qubits) deconfinement — gap is absent in B31, present in T75"
+    scope: "spectral — B31 deconfinement"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+    triggers:
+      - "B31"
+      - "deconfinement"
+      - "binary sector"
+
+  - id: alpha-berry-spectral
+    path: simulations/spectral/alpha_berry_deep_dive.py
+    intent: "Berry phase deep analysis in spectral context — connection between α and gap Δ=1/24"
+    scope: "spectral — α and gap connection"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+    triggers:
+      - "fine structure constant"
+      - "alpha"
+      - "Berry phase"
+
+  # HOLONOMY TESTS
+  - id: holonomy-test
+    path: simulations/spectral/holonomy_test.py
+    intent: "Holonomy computation for T75 confined sector on Eisenstein torus"
+    scope: "holonomy — primary"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: low
+    triggers:
+      - "holonomy"
+
+  - id: toroidal-holonomy
+    path: simulations/spectral/toroidal_holonomy_test.py
+    intent: "Toroidal holonomy computation — winding numbers on Eisenstein torus"
+    scope: "holonomy — toroidal"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: low
+
+  - id: vortex-holonomy
+    path: simulations/spectral/vortex_holonomy_test.py
+    intent: "Vortex holonomy — topological defects in confined sector"
+    scope: "holonomy — vortex"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: low
+
+  - id: p24-holonomy
+    path: simulations/spectral/p24_holonomy_test.py
+    intent: "Binary tetrahedral (2T, order 24) holonomy test — verifies |2T|=24 determines gap"
+    scope: "holonomy — binary tetrahedral"
+    audience: ["mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: medium
+    triggers:
+      - "binary tetrahedral"
+      - "2T"
+      - "order 24"
+
+  - id: rp-correct-test
+    path: simulations/spectral/rp_correct_test.py
+    intent: "Running coupling correction test — validates rp_168 lattice renormalization"
+    scope: "holonomy — renormalization"
+    audience: ["physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 150
+      priority: low
+
+  - id: rp-168-output
+    path: outputs/rp_168_results.txt
+    intent: "Reference output from rp_168 running coupling analysis"
+    scope: "simulation output"
+    audience: ["engineer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 100
+      priority: low
+
+  # TOPOLOGICAL GAP DIAGNOSTICS
+  - id: topological-gap-tests
+    path: simulations/spectral/topological_gap_tests.py
+    intent: "Suite of topological gap diagnostics — tests gap stability under perturbations"
+    scope: "spectral — topological stability"
+    audience: ["physicist", "mathematician"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: medium
+    triggers:
+      - "topological"
+      - "stability"
+      - "perturbation"
+
+  - id: verify-paper-numbers
+    path: simulations/spectral/verify_paper_numbers.py
+    intent: "Master numerical verification suite — reproduces all key numbers quoted in the paper"
+    scope: "verification — paper numbers"
+    audience: ["engineer", "physicist"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 200
+      priority: high
+    triggers:
+      - "verify"
+      - "reproduce"
+      - "check numbers"
+
+  # FIGURES
+  - id: figure-commensurability
+    path: figures/yang_mills_commensurability.png
+    intent: "Commensurability plot — gap/bandwidth vs L with resonance highlighted"
+    scope: "figure"
+    audience: ["researcher", "reviewer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 50
+      priority: low
+
+  - id: figure-mass-gap-analysis
+    path: figures/yang_mills_mass_gap_analysis.png
+    intent: "Mass gap analysis figure — gap convergence and lattice scaling"
+    scope: "figure"
+    audience: ["researcher", "reviewer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 50
+      priority: low
+
+  - id: figure-mass-gap-v2
+    path: figures/yang_mills_mass_gap_v2.png
+    intent: "Mass gap figure v2 — updated with analytical formula overlay"
+    scope: "figure"
+    audience: ["researcher", "reviewer"]
+    validated: true
+    hints:
+      load_strategy: lazy
+      token_estimate: 50
+      priority: low
+
+# ─── RELATIONSHIPS ────────────────────────────────────────────────────────────
+relationships:
+  - from: gap-convergence
+    to: gap-extension
+    type: extends
+
+  - from: gap-convergence
+    to: analytical-gap
+    type: related
+    note: "Numerical vs exact analytical formula — both converge to C/L²"
+
+  - from: architectural-derivation
+    to: psl27-connection
+    type: supports
+
+  - from: architectural-derivation
+    to: proof-attempt
+    type: precedes
+
+  - from: mass-gap-lattice
+    to: transfer-matrix-4d
+    type: precedes
+    note: "2D torus gap must be extended to 4D via transfer matrix"
+
+  - from: transfer-matrix-4d
+    to: proof-attempt
+    type: supports
+
+  - from: wilson-su3-eisenstein
+    to: svetitsky-yaffe
+    type: related
+
+  - from: deconfined-31-test
+    to: gap-convergence
+    type: supports
+    note: "B31 has no gap; T75 gap convergence is the distinguishing property"
+
+  - from: p24-holonomy
+    to: architectural-derivation
+    type: supports
+
+  - from: verify-paper-numbers
+    to: gap-convergence
+    type: validates
+
+  - from: verify-paper-numbers
+    to: analytical-gap
+    type: validates
+
+  - from: weinberg-angle
+    to: higgs-scale
+    type: related
+
+  - from: klein-quartic-operator
+    to: psl27-connection
+    type: related
